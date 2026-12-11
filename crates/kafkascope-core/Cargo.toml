@@ -1,0 +1,32 @@
+[package]
+name = "kafkascope-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Core Kafka client, models and health checks for Kafkascope"
+
+[features]
+# Release builds use a vendored OpenSSL so the binaries do not depend on the
+# host's libssl version. Development builds link the system OpenSSL.
+vendored-ssl = ["rdkafka/ssl-vendored"]
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+chrono.workspace = true
+directories.workspace = true
+hex.workspace = true
+tracing.workspace = true
+rdkafka.workspace = true
+uuid.workspace = true
+regex.workspace = true
+base64.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -1,0 +1,48 @@
+name: Feature request
+description: Suggest a focused improvement for Kafkascope
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Kafkascope v0.1 is deliberately narrow. Explain the workflow you are missing, not only the UI control.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - GUI
+        - CLI
+        - Kafka protocol / auth
+        - Message decoding (Schema Registry, Avro, Protobuf)
+        - Consumer group diagnostics
+        - Health checks
+        - Packaging / distribution
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: This is about inspection/read-only workflows, not cluster administration.
+          required: false
+        - label: I searched existing issues and the roadmap.
+          required: true

@@ -1,0 +1,33 @@
+[package]
+name = "kafkascope"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "A fast, native Kafka workbench written in Rust"
+
+[[bin]]
+name = "kafkascope"
+path = "src/main.rs"
+
+[features]
+vendored-ssl = ["kafkascope-core/vendored-ssl"]
+
+[dependencies]
+kafkascope-core = { path = "../kafkascope-core" }
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+crossbeam-channel.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+egui.workspace = true
+eframe.workspace = true
+egui_extras.workspace = true
+rfd.workspace = true
+arboard.workspace = true
+regex.workspace = true
+image = { version = "0.25", default-features = false, features = ["png"] }
