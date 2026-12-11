@@ -18,8 +18,13 @@ jobs:
         include:
           - os: macos-latest
             target: aarch64-apple-darwin
+            features: vendored-ssl
           - os: ubuntu-22.04
             target: x86_64-unknown-linux-gnu
+            features: vendored-ssl
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            features: windows-build
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -27,17 +32,32 @@ jobs:
         with:
           targets: ${{ matrix.target }}
       - uses: Swatinem/rust-cache@v2
+
       - name: Install native dependencies (Linux)
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential pkg-config perl zlib1g-dev
+
+      - name: Ensure CMake, Perl and NASM (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Get-Command cmake -ErrorAction SilentlyContinue)) { choco install cmake --installargs 'ADD_CMAKE_TO_PATH=System' -y --no-progress }
+          if (-not (Get-Command perl  -ErrorAction SilentlyContinue)) { choco install strawberryperl -y --no-progress }
+          if (-not (Get-Command nasm  -ErrorAction SilentlyContinue)) { choco install nasm -y --no-progress }
+          cmake --version
+          perl --version
+          nasm -v
+
       - name: Build GUI
-        run: cargo build --release --target ${{ matrix.target }} -p kafkascope --features vendored-ssl
+        run: cargo build --release --target ${{ matrix.target }} -p kafkascope --features ${{ matrix.features }}
       - name: Build CLI
-        run: cargo build --release --target ${{ matrix.target }} -p kafkascope-cli --features vendored-ssl
-      - name: Package
+        run: cargo build --release --target ${{ matrix.target }} -p kafkascope-cli --features ${{ matrix.features }}
+
+      - name: Package (Unix)
+        if: runner.os != 'Windows'
         shell: bash
         run: |
           set -euo pipefail
@@ -50,10 +70,24 @@ jobs:
           cp README.md LICENSE "dist/${OUT}/"
           tar -czf "dist/${OUT}.tar.gz" -C dist "${OUT}"
           rm -rf "dist/${OUT}"
+
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $target = "${{ matrix.target }}"
+          $out = "kafkascope-$env:GITHUB_REF_NAME-$target"
+          New-Item -ItemType Directory -Force -Path "dist/$out" | Out-Null
+          Copy-Item "target/$target/release/kafkascope.exe" "dist/$out/"
+          Copy-Item "target/$target/release/kafkascope-cli.exe" "dist/$out/"
+          Copy-Item README.md, LICENSE "dist/$out/"
+          Compress-Archive -Path "dist/$out" -DestinationPath "dist/$out.zip"
+          Remove-Item -Recurse -Force "dist/$out"
+
       - uses: actions/upload-artifact@v4
         with:
           name: kafkascope-${{ matrix.target }}
-          path: dist/*.tar.gz
+          path: dist/*
 
   publish:
     needs: build
@@ -65,5 +99,7 @@ jobs:
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
-          files: dist/*.tar.gz
+          files: |
+            dist/*.tar.gz
+            dist/*.zip
           generate_release_notes: true

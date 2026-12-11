@@ -20,6 +20,7 @@ v0.1 的功能范围刻意收窄，形态是单个原生二进制。
 
 ## 功能（v0.1）
 
+- **跨平台**：macOS、Linux、Windows 使用同一个原生二进制。
 - **连接配置**：PLAINTEXT、SSL、SASL/PLAIN、SASL/SCRAM-SHA-256/512。
 - **集群概览**：broker、topic/partition 数量、规则化健康检查。
 - **Topic 浏览**：分区、leader、replica、ISR、low/high watermark、保留消息量。
@@ -38,22 +39,35 @@ v0.1 的功能范围刻意收窄，形态是单个原生二进制。
 
 ### 预编译二进制
 
-从 [Releases](https://github.com/mqc77/kafkascope/releases) 下载（v0.1 提供 macOS arm64 与
-Linux x86_64）。macOS 可能需要在终端解除隔离：
+从 [Releases](https://github.com/mqc77/kafkascope/releases) 下载。发布流程提供 macOS arm64、
+Linux x86_64 与 Windows x86_64 三种产物。
+
+macOS 可能需要在终端解除隔离：
 
 ```bash
 xattr -d com.apple.quarantine kafkascope kafkascope-cli
 ```
 
+Windows 解压 zip 后直接运行 `kafkascope.exe`（GUI）或 `kafkascope-cli.exe`（CLI）。二进制未签名，
+SmartScreen 可能提示“未知发布者”，选择 **更多信息 → 仍要运行**。
+
 ### 从源码构建
 
-需要 Rust 1.88+、C 编译器、OpenSSL 头文件和 `pkg-config`。Linux 还需要
+macOS/Linux 需要 Rust 1.88+、C 编译器、OpenSSL 头文件和 `pkg-config`。Linux 还需要
 `build-essential`、`libssl-dev`、`zlib1g-dev`。
+
+Windows 需要 MSVC C++ Build Tools、CMake、Perl 和 NASM，并使用 `windows-build` feature
+（librdkafka 走 CMake，OpenSSL 静态内嵌）。
 
 ```bash
 cargo run -p kafkascope -- --demo
 cargo run -p kafkascope -- --bootstrap localhost:9092
-cargo build --release -p kafkascope -p kafkascope-cli
+
+# macOS/Linux 可移植 release
+cargo build --release -p kafkascope -p kafkascope-cli --features vendored-ssl
+
+# Windows release
+cargo build --release -p kafkascope -p kafkascope-cli --features windows-build
 ```
 
 ## 快速开始
@@ -72,6 +86,8 @@ cargo build --release -p kafkascope -p kafkascope-cli
 ```
 
 ## CLI
+
+同一套 core 也提供 headless 用法；Windows 下把 `kafkascope-cli` 换成 `kafkascope-cli.exe`：
 
 ```bash
 kafkascope-cli topics --bootstrap localhost:9092
@@ -104,7 +120,7 @@ Apple Silicon、本地单节点 KRaft、release 构建：
 |---|---|
 | 冷启动到首帧 | ~0.33 s |
 | 空闲 RSS（真实集群，200 条消息） | ~170 MB |
-| GUI / CLI 二进制 | 17 MB / 11 MB（vendored OpenSSL） |
+| GUI / CLI 二进制 | 17 MB / 11 MB（vendored OpenSSL，macOS/Linux） |
 | 批量生产 | ~4.8k msg/s（500 条/批） |
 | 有界拉取 | ~2.5k msg/s（1000 条/页） |
 
@@ -139,7 +155,7 @@ crates/
 - 操作系统 keychain 保存密码。
 - 多分区 live tail、服务端消息搜索。
 - 可选的 AI lag/schema 解释（只发送元数据，显式开启）。
-- Windows 安装包与 Homebrew tap。
+- Homebrew tap、winget/MSI 安装包与签名的 macOS .app。
 
 ## 开发
 

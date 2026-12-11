@@ -38,6 +38,7 @@ single native binary.
 
 ## Features (v0.1)
 
+- **Cross-platform**: one binary for macOS, Linux and Windows.
 - **Connection profiles** for PLAINTEXT, SSL, SASL/PLAIN and SASL/SCRAM-SHA-256/512.
 - **Cluster overview**: brokers, topic/partition counts and rule-based health findings.
 - **Topic browser**: partitions, leaders, replicas, ISR, low/high watermarks and retained messages.
@@ -65,16 +66,25 @@ single native binary.
 ### Prebuilt binaries
 
 Download the archive for your platform from [Releases](https://github.com/mqc77/kafkascope/releases).
-The release workflow publishes macOS arm64 and Linux x86_64 archives. On macOS, Gatekeeper may require:
+The release workflow publishes macOS arm64, Linux x86_64 and Windows x86_64 archives.
+
+On macOS, Gatekeeper may require:
 
 ```bash
 xattr -d com.apple.quarantine kafkascope kafkascope-cli
 ```
 
+On Windows, extract the zip and run `kafkascope.exe` (GUI) or `kafkascope-cli.exe` (CLI) from
+PowerShell or CMD. The binaries are not code-signed, so SmartScreen may show “Unknown publisher”;
+choose **More info → Run anyway**.
+
 ### From source
 
-Prerequisites: Rust 1.88+, a C compiler, OpenSSL headers and `pkg-config`. Linux also needs
-`build-essential`, `libssl-dev` and `zlib1g-dev`.
+macOS/Linux prerequisites: Rust 1.88+, a C compiler, OpenSSL headers and `pkg-config`. Linux also
+needs `build-essential`, `libssl-dev` and `zlib1g-dev`.
+
+Windows prerequisites: MSVC C++ Build Tools, CMake, Perl and NASM. Build with the `windows-build`
+feature, which uses CMake for librdkafka and a vendored, statically linked OpenSSL.
 
 ```bash
 # Desktop app
@@ -83,8 +93,11 @@ cargo run -p kafkascope -- --demo
 # Point it at a real broker without creating a profile
 cargo run -p kafkascope -- --bootstrap localhost:9092
 
-# Release binaries
-cargo build --release -p kafkascope -p kafkascope-cli
+# Portable release binaries (macOS/Linux)
+cargo build --release -p kafkascope -p kafkascope-cli --features vendored-ssl
+
+# Windows release binaries
+cargo build --release -p kafkascope -p kafkascope-cli --features windows-build
 ```
 
 ## Quick start
@@ -104,7 +117,8 @@ cargo build --release -p kafkascope -p kafkascope-cli
 
 ## CLI
 
-The same core is available without a window:
+The same core is available without a window. On Windows, use `kafkascope-cli.exe` instead of
+`kafkascope-cli`:
 
 ```bash
 # List topics
@@ -146,7 +160,7 @@ Measured on an Apple Silicon Mac against a local single-node KRaft broker, relea
 |---|---|
 | Cold start to first frame | ~0.33 s |
 | Idle RSS (real cluster, 200 messages) | ~170 MB |
-| GUI binary / CLI binary | 17 MB / 11 MB (vendored OpenSSL) |
+| GUI binary / CLI binary | 17 MB / 11 MB (vendored OpenSSL, macOS/Linux) |
 | Batch produce | ~4.8k msg/s (500-message batches) |
 | Bounded fetch | ~2.5k msg/s (1,000-message pages) |
 
@@ -189,7 +203,7 @@ crates/
 - OS keychain integration for saved passwords.
 - Multi-partition live tail and server-side message search.
 - Optional AI-assisted lag/schema explanations (metadata only, opt-in).
-- Windows packages and Homebrew tap.
+- Homebrew tap, winget/MSI packaging and a signed macOS app bundle.
 
 ## Non-goals (for now)
 

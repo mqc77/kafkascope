@@ -14,6 +14,7 @@ path = "src/main.rs"
 
 [features]
 vendored-ssl = ["kafkascope-core/vendored-ssl"]
+windows-build = ["kafkascope-core/windows-build"]
 
 [dependencies]
 kafkascope-core = { path = "../kafkascope-core" }

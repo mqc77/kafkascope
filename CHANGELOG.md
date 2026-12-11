@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1 - 2026-12-11
+
+Windows support.
+
+- Windows x86_64 GUI + CLI zip, built with CMake and a vendored, statically linked OpenSSL.
+- New `windows-build` Cargo feature (`rdkafka/cmake-build` + `rdkafka/ssl-vendored`).
+- CI job for Windows compilation and a CLI demo smoke test.
+- Release workflow now publishes macOS arm64, Linux x86_64 and Windows x86_64 artifacts.
+- README updates for Windows prerequisites, unsigned-binary SmartScreen behaviour and downloads.
+
 ## 0.1.0 - 2026-12-11
 
 Initial public release.
