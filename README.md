@@ -2,6 +2,8 @@
 
 # Kafkascope
 
+**English** · [简体中文](README.zh-CN.md)
+
 **A fast, native Kafka workbench. No JVM. No browser. One binary.**
 
 [![CI](https://github.com/mqc77/kafkascope/actions/workflows/ci.yml/badge.svg)](https://github.com/mqc77/kafkascope/actions/workflows/ci.yml)

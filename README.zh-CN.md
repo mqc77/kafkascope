@@ -1,5 +1,7 @@
 # Kafkascope
 
+[English](README.md) · **简体中文**
+
 **原生 Kafka 工作台：没有 JVM，没有浏览器，只有一个二进制。**
 
 ![Kafkascope 概览](docs/overview.png)
