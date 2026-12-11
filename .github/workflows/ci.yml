@@ -45,7 +45,7 @@ jobs:
       - run: cargo test -p kafkascope-core -p kafkascope-cli
 
   gui-macos:
-    runs-on: macos-14
+    runs-on: macos-latest
     env:
       OPENSSL_DIR: /opt/homebrew/opt/openssl@3
     steps:
