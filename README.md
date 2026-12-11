@@ -117,7 +117,8 @@ cargo build --release -p kafkascope -p kafkascope-cli --features windows-build
 
 ## CLI
 
-The same core is available without a window:
+The same core is available without a window. On Windows, use `kafkascope-cli.exe` instead of
+`kafkascope-cli`:
 
 ```bash
 # List topics

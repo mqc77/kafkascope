@@ -87,6 +87,8 @@ cargo build --release -p kafkascope -p kafkascope-cli --features windows-build
 
 ## CLI
 
+同一套 core 也提供 headless 用法；Windows 下把 `kafkascope-cli` 换成 `kafkascope-cli.exe`：
+
 ```bash
 kafkascope-cli topics --bootstrap localhost:9092
 kafkascope-cli consume --bootstrap localhost:9092 \
