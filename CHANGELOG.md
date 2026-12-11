@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.2 - 2026-12-11
+
+Windows GUI polish.
+
+- The Windows GUI binary is now a `windows_subsystem = "windows"` executable in release builds, so
+  double-clicking `kafkascope.exe` no longer opens a console window. Debug builds keep the console
+  for logs.
+- CLI remains a console executable.
+
 ## 0.1.1 - 2026-12-11
 
 Windows support.

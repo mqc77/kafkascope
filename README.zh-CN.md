@@ -121,6 +121,7 @@ Apple Silicon、本地单节点 KRaft、release 构建：
 | 冷启动到首帧 | ~0.33 s |
 | 空闲 RSS（真实集群，200 条消息） | ~170 MB |
 | GUI / CLI 二进制 | 17 MB / 11 MB（vendored OpenSSL，macOS/Linux） |
+| Windows 包 | 12 MB zip（GUI 19 MB / CLI 14 MB） |
 | 批量生产 | ~4.8k msg/s（500 条/批） |
 | 有界拉取 | ~2.5k msg/s（1000 条/页） |
 

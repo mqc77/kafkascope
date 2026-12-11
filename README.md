@@ -161,6 +161,7 @@ Measured on an Apple Silicon Mac against a local single-node KRaft broker, relea
 | Cold start to first frame | ~0.33 s |
 | Idle RSS (real cluster, 200 messages) | ~170 MB |
 | GUI binary / CLI binary | 17 MB / 11 MB (vendored OpenSSL, macOS/Linux) |
+| Windows package | 12 MB zip (19 MB GUI / 14 MB CLI) |
 | Batch produce | ~4.8k msg/s (500-message batches) |
 | Bounded fetch | ~2.5k msg/s (1,000-message pages) |
 
