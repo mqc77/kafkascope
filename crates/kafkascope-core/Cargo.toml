@@ -12,6 +12,9 @@ description = "Core Kafka client, models and health checks for Kafkascope"
 # Release builds use a vendored OpenSSL so the binaries do not depend on the
 # host's libssl version. Development builds link the system OpenSSL.
 vendored-ssl = ["rdkafka/ssl-vendored"]
+# Windows has no autotools; use CMake to build librdkafka and a vendored,
+# statically linked OpenSSL. Requires CMake, Perl and NASM.
+windows-build = ["rdkafka/cmake-build", "rdkafka/ssl-vendored"]
 
 [dependencies]
 anyhow.workspace = true
